@@ -25,10 +25,13 @@
 
 <style>
   :root{
-    --blue:#075BFF;
-    --blue2:#00D5FF;
-    --bg1:#061B55;
-    --bg2:#020617;
+    --purple:#7b2fe0;
+    --purple2:#b873f3;
+    --purple3:#e2c4ff;
+    --bg1:#1b0b2b;
+    --bg2:#090511;
+    --surface:rgba(15, 5, 27, 0.72);
+    --border:rgba(220, 190, 255, 0.22);
   }
 
 body {
@@ -42,14 +45,18 @@ body {
   opacity: 0;
   animation: pageIn 1.2s ease forwards;
 
+  /* Темніший сливово-фіолетовий шар прибирає надмірно білий відтінок GIF
+     і зводить фон, логотип, кнопки та сову до однієї палітри. */
   background:
-    linear-gradient(rgba(0,65,180,0.82), rgba(0,25,95,0.82)),
+    linear-gradient(180deg,
+      rgba(20, 5, 36, 0.76) 0%,
+      rgba(15, 3, 28, 0.80) 52%,
+      rgba(10, 3, 20, 0.84) 100%),
     url(https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExN293ZnBqdjFvNnlvanE3MTM5MXI0a2dnZmlleGRrbmQ4bThtZnlobiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cjojgtiigyloyCg3r9/giphy.gif)
     center center / cover no-repeat,
-    radial-gradient(circle at top, var(--blue) 0%, var(--bg1) 60%, var(--bg2) 100%);
+    radial-gradient(circle at 50% 30%, #2a1240 0%, var(--bg1) 58%, var(--bg2) 100%);
 
   background-attachment: fixed;
-  background-blend-mode: color, normal, normal;
 }
 
 @keyframes pageIn { to { opacity: 1; } }
@@ -101,14 +108,14 @@ body {
   transform: scale(1.06);
   box-shadow:
     0 30px 90px rgba(0,0,0,0.7),
-    0 0 25px rgba(0,180,255,0.62),
-    0 0 60px rgba(0,75,255,0.50);
+    0 0 25px rgba(184,115,243,0.58),
+    0 0 60px rgba(123,47,224,0.44);
 }
 
 h1 {
   font-size: 48px;
   margin: 10px 0 8px 0;
-  background: linear-gradient(90deg, var(--blue), var(--blue2), #ffffff, var(--blue2), var(--blue));
+  background: linear-gradient(90deg, var(--purple), var(--purple2), #ffffff, var(--purple2), var(--purple));
   background-size: 300%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -140,8 +147,8 @@ h1 {
   filter: brightness(1.15);
   box-shadow:
     0 0 18px rgba(255,255,255,0.45),
-    0 0 40px rgba(0,180,255,0.55),
-    0 0 70px rgba(0,85,255,0.40);
+    0 0 40px rgba(184,115,243,0.48),
+    0 0 70px rgba(123,47,224,0.34);
 }
 
 .icon {
@@ -160,8 +167,8 @@ h1 {
 
 .resume-card{
   width: min(860px, 94vw);
-  background: rgba(0, 7, 30, 0.55);
-  border: 1px solid rgba(255,255,255,0.18);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 22px;
   padding: 22px 18px;
   backdrop-filter: blur(12px);
@@ -212,8 +219,8 @@ h1 {
   display: inline-block;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(0,91,255,0.22);
-  border: 1px solid rgba(0,180,255,0.35);
+  background: rgba(123,47,224,0.20);
+  border: 1px solid rgba(184,115,243,0.34);
   margin-right: 8px;
   margin-top: 6px;
   font-size: 13px;
@@ -224,42 +231,46 @@ h1 {
   padding: 4px 10px;
   font-size: 12px;
   border-radius: 999px;
-  border: 1px solid rgba(0,180,255,0.40);
-  background: rgba(0,91,255,0.25);
+  border: 1px solid rgba(184,115,243,0.42);
+  background: rgba(123,47,224,0.24);
   color: white;
   cursor: pointer;
   transition: 0.25s ease;
 }
 
 .copy-btn:hover{
-  background: rgba(0,180,255,0.45);
+  background: rgba(184,115,243,0.43);
   box-shadow:
-    0 0 10px rgba(0,180,255,0.50),
-    0 0 20px rgba(0,91,255,0.30);
+    0 0 10px rgba(184,115,243,0.46),
+    0 0 20px rgba(123,47,224,0.28);
 }
 
 .copy-btn.copied{
-  background: rgba(0,200,120,0.35);
-  border: 1px solid rgba(0,255,160,0.6);
+  background: rgba(123,47,224,0.38);
+  border: 1px solid rgba(226,196,255,0.62);
 }
 
-/*  OWL CSS */
+/* OWL — розмір задається по висоті пози, ширина зберігає пропорції PNG. */
 .owl{
   position: fixed;
   left: 0;
   top: 0;
-  width: 120px;
-  height: auto;
+  width: auto;
+  height: 140px;
+  max-width: none;
   z-index: 9999;
+  display: block;
   pointer-events: none;
-  opacity: 0.95;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.55))
-          drop-shadow(0 0 20px rgba(0,180,255,0.35));
+  opacity: 0.96;
+  will-change: transform;
+  transform-origin: center bottom;
+  filter:
+    drop-shadow(0 8px 18px rgba(0,0,0,0.48))
+    drop-shadow(0 0 15px rgba(139,72,205,0.27));
 }
 
 @media (max-width: 480px){
-  .owl{ width: 90px; }
+  .owl{ height: 100px; }
 }
 </style>
 </head>
@@ -289,7 +300,7 @@ h1 {
           <img src="icons/TikTok.jpg" class="icon" alt="TikTok">
         </a>
 
-        <a href="https://www.youtube.com/@Kenayto0" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.youtube.com/@kenayto0" target="_blank" rel="noopener noreferrer">
           <img src="icons/YouTube.jpg" class="icon" alt="YouTube">
         </a>
 
@@ -373,10 +384,11 @@ h1 {
   container.addEventListener('scroll', updateActive);
   updateActive();
 
-  /*  OWL JS */
+  /* OWL JS — синхронізовані розміри, плавна ходьба/політ і безпечна зона під кнопками */
   const owl = document.getElementById("owl");
 
   const OWL = {
+    stand:    "owlanatomic/owlfront.PNG",
     flyFront: "owlanatomic/owlflywront.PNG",
     walkR:    "owlanatomic/rightgo.PNG",
     walkL:    "owlanatomic/leftgo.PNG",
@@ -384,88 +396,178 @@ h1 {
     flyL:     "owlanatomic/leftfly.PNG",
   };
 
-  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  // Висоти однакові всередині пар: rightgo/leftgo та rightfly/leftfly.
+  // Ширина обчислюється з оригінального співвідношення сторін PNG — без деформації сови.
+  const OWL_HEIGHTS = {
+    desktop: { walk: 140, fly: 106, front: 116 },
+    mobile:  { walk: 100, fly: 78,  front: 86  }
+  };
+
+  const spriteCache = {};
+  let currentSprite = "";
+  let currentPose = "walk";
+  let owlReady = false;
+
+  function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
   function lerp(a, b, t){ return a + (b - a) * t; }
   function easeInOut(t){ return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; }
 
   let vw = window.innerWidth;
   let vh = window.innerHeight;
-
-  let rect = { w: 120, h: 120 };
+  let rect = { w: 100, h: 140 };
   let x = 0;
   let y = 0;
-
-  let dir = 1;
-  let state = "walk";
+  let dir = 1;                 // 1 — вправо, -1 — вліво
+  let state = "walk";          // walk | idle | hop | transition
   let transitionUntil = 0;
-
+  let idleUntil = 0;
+  let nextIdleAt = 0;
   let lastT = performance.now();
   let lastActiveSection = "links";
+  let hop = null;
 
   function getActiveSectionId(){
     const active = document.querySelector(".section.is-active");
     return active ? active.id : "links";
   }
 
-  function measure(){
+  function poseHeight(pose){
+    const sizeSet = window.innerWidth <= 480 ? OWL_HEIGHTS.mobile : OWL_HEIGHTS.desktop;
+    return sizeSet[pose] || sizeSet.walk;
+  }
+
+  function measureViewport(){
     vw = window.innerWidth;
     vh = window.innerHeight;
-    const r = owl.getBoundingClientRect();
-    rect.w = r.width || rect.w;
-    rect.h = r.height || rect.h;
+  }
+
+  function measureOwl(){
+    // offsetWidth/offsetHeight не враховують transform, тому межі руху не "плавають".
+    rect.w = owl.offsetWidth || rect.w;
+    rect.h = owl.offsetHeight || rect.h;
   }
 
   function baseYForSection(){
-    const bottom = 0;
-    return vh - rect.h - bottom;
+    const bottomGap = window.innerWidth <= 480 ? 3 : 6;
+    return Math.max(0, vh - rect.h - bottomGap);
   }
 
   function maxX(){
     return Math.max(0, vw - rect.w);
   }
 
+  function render(){
+    // Ледь помітне похитування лише під час ходьби.
+    // transform-origin: center bottom тримає лапки візуально біля землі.
+    const walking = state === "walk";
+    const walkPhase = performance.now() * 0.009;
+    const walkTilt = walking ? Math.sin(walkPhase) * 1.15 * dir : 0;
+    const walkBob = walking ? Math.abs(Math.sin(walkPhase)) * 1.1 : 0;
+
+    owl.style.transform =
+      `translate3d(${x}px, ${y - walkBob}px, 0) rotate(${walkTilt}deg)`;
+  }
+
+  function setSprite(src, pose){
+    const image = spriteCache[src];
+    if (!image || !image.naturalWidth || !image.naturalHeight){
+      console.warn("Owl sprite is missing or could not be loaded:", src);
+      return;
+    }
+
+    const oldW = rect.w || owl.offsetWidth || 100;
+    const oldH = rect.h || owl.offsetHeight || poseHeight(pose);
+    const wasAtLeft = x <= 1;
+    const wasAtRight = x + oldW >= vw - 1;
+    const centerX = x + oldW / 2;
+    const oldBottom = y + oldH;
+
+    const height = poseHeight(pose);
+    const width = height * image.naturalWidth / image.naturalHeight;
+
+    currentSprite = src;
+    currentPose = pose;
+    owl.src = src;
+    owl.style.width = `${width}px`;
+    owl.style.height = `${height}px`;
+    rect.w = width;
+    rect.h = height;
+
+    if (!owlReady){
+      x = 0;
+      y = baseYForSection();
+      owlReady = true;
+    } else {
+      // На краях зберігаємо крайову прив'язку; посередині — центр сови.
+      if (wasAtLeft) x = 0;
+      else if (wasAtRight) x = maxX();
+      else x = clamp(centerX - rect.w / 2, 0, maxX());
+
+      // При зміні пози зберігаємо лінію лапок, а на землі — базову висоту.
+      if (state === "walk" || state === "transition") y = baseYForSection();
+      else y = clamp(oldBottom - rect.h, 0, Math.max(0, vh - rect.h));
+    }
+
+    render();
+  }
+
   function setSpriteWalk(){
-    owl.src = (dir === 1) ? OWL.walkR : OWL.walkL;
+    setSprite(dir === 1 ? OWL.walkR : OWL.walkL, "walk");
+  }
+
+  function setSpriteStand(){
+    setSprite(OWL.stand, "front");
   }
 
   function setSpriteFlyFront(){
-    owl.src = OWL.flyFront;
+    setSprite(OWL.flyFront, "front");
   }
 
   function setSpriteFlySide(){
-    owl.src = (dir === 1) ? OWL.flyR : OWL.flyL;
+    setSprite(dir === 1 ? OWL.flyR : OWL.flyL, "fly");
   }
 
-  function render(){
-    const wing = Math.sin(performance.now()*0.015) * 4;
-    owl.style.transform =
-      `translate3d(${x}px, ${y}px, 0) rotate(${wing}deg)`;
-  }
-  
-  function getNoFlyMinYForElement(el, margin = 18){
-    if (!el) return 0;
-    const r = el.getBoundingClientRect();
-    // Мінімальний Y (найвище) — нижче цього елемента + запас
-    return r.bottom + margin;
-  }
-
+  // Сова не піднімається вище нижнього краю кнопок або картки резюме.
   function getNoFlyMinY(){
     const section = getActiveSectionId();
+    const margin = window.innerWidth <= 480 ? 14 : 20;
+    let blockingElement = null;
 
     if (section === "links"){
-      const iconsEl = document.querySelector("#links .icons");
-      return getNoFlyMinYForElement(iconsEl, 18);
+      blockingElement = document.querySelector("#links .icons");
+    } else if (section === "resume"){
+      blockingElement = document.querySelector("#resume .resume-card");
     }
 
-    if (section === "resume"){
-      const cardEl = document.querySelector("#resume .resume-card");
-      return getNoFlyMinYForElement(cardEl, 18);
-    }
-
-    return 0;
+    if (!blockingElement) return 0;
+    return blockingElement.getBoundingClientRect().bottom + margin;
   }
 
-  let hop = null;
+  function startHop(now){
+    state = "hop";
+    setSpriteFlySide();
+
+    const startX = x;
+    const startY = y;
+    const travel = 220 + Math.random() * 220;
+    const endX = clamp(startX + dir * travel, 0, maxX());
+
+    const groundY = baseYForSection();
+    const minFlyY = Math.min(getNoFlyMinY(), groundY);
+    const requestedLift = 85 + Math.random() * 55;
+    const peakY = Math.max(startY - requestedLift, minFlyY);
+
+    hop = {
+      t0: now,
+      dur: 1700 + Math.random() * 800,
+      sx: startX,
+      sy: startY,
+      ex: endX,
+      ey: groundY,
+      peakY,
+      minY: minFlyY
+    };
+  }
 
   function maybeStartHop(now){
     if (Math.random() < 0.003){
@@ -475,73 +577,41 @@ h1 {
     return false;
   }
 
-  function startHop(now){
-    state = "hop";
-    setSpriteFlySide();
-
-    const startX = x;
-    const startY = y;
-
-    const travel = 220 + Math.random() * 220;
-    const endX = clamp(startX + dir * travel, 0, maxX());
-
-    // обмежуємо "висоту" польоту, щоб не лізло на кнопки/карточку
-    const rawPeakY = startY - (90 + Math.random() * 80);
-    const minY = getNoFlyMinY();
-    const peakY = clamp(rawPeakY, minY, startY);
-
-    hop = {
-      t0: now,
-      dur: 1700 + Math.random() * 800,
-      sx: startX, sy: startY,
-      ex: endX,  ey: startY,
-      py: peakY,
-      minY: minY
-    };
-  }
-
   function updateHop(now){
     if (!hop) return;
 
     const t = (now - hop.t0) / hop.dur;
-
     if (t >= 1){
-      x = hop.ex;
-      y = hop.ey;
+      x = clamp(hop.ex, 0, maxX());
+      y = baseYForSection();
       hop = null;
       state = "walk";
+      nextIdleAt = now + 6500 + Math.random() * 6500;
       setSpriteWalk();
       return;
     }
 
-    const tt = easeInOut(t);
+    const progress = easeInOut(t);
+    x = lerp(hop.sx, hop.ex, progress);
 
-    // X плавно
-    x = lerp(hop.sx, hop.ex, tt);
-
-    // Y дугою
-    const height = hop.sy - hop.py;
-    y = hop.sy - height * Math.sin(tt * Math.PI);
-
-    // не підніматись вище дозволеного (не залазити на кнопки)
-    const minY = Math.max(0, hop.minY ?? getNoFlyMinY());
-    y = Math.max(y, minY);
-
-    // не провалюватись нижче землі
-    y = Math.min(y, baseYForSection());
+    // Плавна дуга польоту. Верхня межа не перетинає зону кнопок/резюме.
+    y = hop.sy - (hop.sy - hop.peakY) * Math.sin(progress * Math.PI);
+    const floorY = baseYForSection();
+    const safeMinY = Math.min(hop.minY, floorY);
+    y = clamp(y, safeMinY, floorY);
   }
 
   function startTransition(now){
     state = "transition";
+    hop = null;
+    idleUntil = 0;
     setSpriteFlyFront();
     transitionUntil = now + 700;
   }
 
   function step(now){
-    const dt = (now - lastT) / 1000;
+    const dt = Math.min((now - lastT) / 1000, 0.05);
     lastT = now;
-
-    if (rect.w === 120) measure();
 
     const currentSection = getActiveSectionId();
     if (currentSection !== lastActiveSection && state !== "transition"){
@@ -549,21 +619,17 @@ h1 {
       lastActiveSection = currentSection;
     }
 
-    const groundY = baseYForSection();
-
     if (state === "transition"){
-      y = groundY;
+      y = baseYForSection();
       if (now >= transitionUntil){
         state = "walk";
-        owl.style.opacity = "0.95";
+        owl.style.opacity = "0.96";
         setSpriteWalk();
       }
       render();
       requestAnimationFrame(step);
       return;
     }
-
-    if (state !== "hop") y = groundY;
 
     if (state === "hop"){
       updateHop(now);
@@ -572,7 +638,30 @@ h1 {
       return;
     }
 
-    // WALK
+    if (state === "idle"){
+      y = baseYForSection();
+      if (now >= idleUntil){
+        state = "walk";
+        nextIdleAt = now + 6500 + Math.random() * 6500;
+        setSpriteWalk();
+      }
+      render();
+      requestAnimationFrame(step);
+      return;
+    }
+
+    // Час від часу сова зупиняється та дивиться на відвідувача.
+    if (now >= nextIdleAt){
+      state = "idle";
+      idleUntil = now + 1100 + Math.random() * 1500;
+      setSpriteStand();
+      render();
+      requestAnimationFrame(step);
+      return;
+    }
+
+    // WALK: сова доходить до самого краю і плавно розвертається без телепортації.
+    y = baseYForSection();
     const walkSpeed = 80;
     x += dir * walkSpeed * dt;
 
@@ -594,18 +683,54 @@ h1 {
     requestAnimationFrame(step);
   }
 
-  // start
-  measure();
-  y = baseYForSection();
-  x = clamp(x, 0, maxX());
-  setSpriteWalk();
-  render();
-  requestAnimationFrame(step);
+  function preloadOwlSprites(){
+    const paths = Object.values(OWL);
+    return Promise.all(paths.map(src => new Promise(resolve => {
+      const image = new Image();
+      spriteCache[src] = image;
+      image.onload = () => resolve();
+      image.onerror = () => {
+        console.error("Could not load owl image:", src);
+        resolve();
+      };
+      image.src = src;
+      if (image.complete && image.naturalWidth) resolve();
+    })));
+  }
 
-  window.addEventListener("resize", () => {
-    measure();
+  // Чекаємо завантаження поз, щоб розміри були відомі ще до першого кадру.
+  preloadOwlSprites().then(() => {
+    measureViewport();
+    if (!spriteCache[OWL.walkR]?.naturalWidth){
+      console.error("Owl movement was not started because rightgo.PNG is unavailable.");
+      return;
+    }
+    setSpriteWalk();
+    measureOwl();
     y = baseYForSection();
     x = clamp(x, 0, maxX());
+    lastT = performance.now();
+    nextIdleAt = lastT + 6500 + Math.random() * 6500;
+    render();
+    requestAnimationFrame(step);
+  });
+
+  window.addEventListener("resize", () => {
+    measureViewport();
+    if (!owlReady || !currentSprite) return;
+
+    // При зміні орієнтації/розміру екрана не залишаємо сову в незавершеній дузі.
+    if (state === "hop"){
+      hop = null;
+      state = "walk";
+      setSpriteWalk();
+    } else {
+      setSprite(currentSprite, currentPose);
+    }
+
+    measureOwl();
+    x = clamp(x, 0, maxX());
+    if (state === "walk" || state === "transition") y = baseYForSection();
     render();
   });
 
